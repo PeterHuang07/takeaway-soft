@@ -1,0 +1,37 @@
+.ocard {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(31, 90, 168, 0.05);
+}
+.ocard-hover {
+  opacity: 0.85;
+}
+.ocard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.route {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex: 1;
+  margin-right: 16rpx;
+}
+.route-arrow {
+  color: #1F5AA8;
+  margin: 0 14rpx;
+  font-weight: 400;
+}
+.ocard-time {
+  color: #5A6472;
+  font-size: 26rpx;
+  margin-top: 12rpx;
+}
+.ocard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}

@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="hero">
+    <view class="tag tag-pending">校园互助 · 测试版</view>
+    <view class="hero-title">校园顺路代取</view>
+    <view class="hero-sub">外卖、快递，顺路的同学帮你带</view>
+  </view>
+
+  <view class="entry card" bindtap="goPublish" hover-class="entry-hover">
+    <image class="entry-icon" src="/assets/icons/entry_publish.png" mode="aspectFit" />
+    <view class="entry-body">
+      <view class="entry-title">我要发单</view>
+      <view class="entry-sub">发布代取需求，等同学顺路接单</view>
+    </view>
+    <text class="entry-arrow">›</text>
+  </view>
+
+  <view class="entry card" bindtap="goOrders" hover-class="entry-hover">
+    <image class="entry-icon" src="/assets/icons/entry_accept.png" mode="aspectFit" />
+    <view class="entry-body">
+      <view class="entry-title">我要接单</view>
+      <view class="entry-sub">{{openCount === null ? '看看附近的代取需求' : '当前有 ' + openCount + ' 笔可接订单'}}</view>
+    </view>
+    <text class="entry-arrow">›</text>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">怎么用</view>
+    <view class="flow">
+      <view class="flow-item" wx:for="{{flowSteps}}" wx:key="*this">
+        <view class="flow-num">{{index + 1}}</view>
+        <view class="flow-label">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice">当前为校内测试版：仅支持校内取餐点与宿舍楼下交接，请使用模拟信息，不要填写手机号、真实门牌号等隐私内容。</view>
+
+  <view class="mock-chip" wx:if="{{mockMode}}">模拟数据模式 · {{accountName}}（切换真实云环境见 README）</view>
+</view>

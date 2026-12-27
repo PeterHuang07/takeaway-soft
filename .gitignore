@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+miniprogram_npm/
+.env*
+*.pem
+*.key
+*.log
+project.private.config.json
+/project.config.json
+/config/index.js

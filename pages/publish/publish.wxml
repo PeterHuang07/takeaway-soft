@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="seg">
+    <view class="seg-item {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">手动填写</view>
+    <view class="seg-item {{mode === 'draft' ? 'active' : ''}}" bindtap="switchMode" data-mode="draft">一句话填写</view>
+  </view>
+
+  <view class="card" wx:if="{{mode === 'draft'}}">
+    <view class="sec-title">一句话填写<text class="tag tag-pending" wx:if="{{mockMode}}">本地模拟</text></view>
+    <scroll-view scroll-y class="chat" scroll-into-view="msg-{{chat.length - 1}}" scroll-with-animation>
+      <view wx:for="{{chat}}" wx:key="index" id="msg-{{index}}" class="msg {{item.role}}">
+        <view class="bubble">{{item.text}}</view>
+      </view>
+      <view wx:if="{{resolving}}" class="msg agent">
+        <view class="bubble muted">识别中…</view>
+      </view>
+    </scroll-view>
+    <view class="chat-input">
+      <input class="chat-field" value="{{chatInput}}" bindinput="onChatInput" bindconfirm="onSendDraft" confirm-type="send" placeholder="例：外卖到了东门，18:40 前送到 3 栋楼下" />
+      <button class="btn-mini" bindtap="onSendDraft" disabled="{{resolving}}">{{resolving ? '识别中' : '发送'}}</button>
+    </view>
+    <view class="aux chat-tip">识别结果只填入下方表单；核对后点「确认发布」才会真正发单。</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">订单信息</view>
+
+    <picker range="{{pickupLabels}}" value="{{pickupIndex < 0 ? 0 : pickupIndex}}" bindchange="onPickupChange">
+      <view class="form-row {{draftFilled.pickupPoint ? 'autofilled' : ''}}">
+        <view class="form-label">取餐点</view>
+        <view class="form-right">
+          <text class="mini-tag" wx:if="{{draftFilled.pickupPoint}}">自动填写</text>
+          <text class="form-value {{pickupValue ? '' : 'placeholder'}}">{{pickupLabel || '请选择取餐点'}}</text>
+          <text class="row-arrow">›</text>
+        </view>
+      </view>
+    </picker>
+    <view class="field-error" wx:if="{{errors.pickup}}">{{errors.pickup}}</view>
+
+    <picker range="{{dropoffLabels}}" value="{{dropoffIndex < 0 ? 0 : dropoffIndex}}" bindchange="onDropoffChange">
+      <view class="form-row {{draftFilled.dropoffPoint ? 'autofilled' : ''}}">
+        <view class="form-label">交付点</view>
+        <view class="form-right">
+          <text class="mini-tag" wx:if="{{draftFilled.dropoffPoint}}">自动填写</text>
+          <text class="form-value {{dropoffValue ? '' : 'placeholder'}}">{{dropoffLabel || '请选择交付点'}}</text>
+          <text class="row-arrow">›</text>
+        </view>
+      </view>
+    </picker>
+    <view class="field-error" wx:if="{{errors.dropoff}}">{{errors.dropoff}}</view>
+
+    <view class="form-row last {{draftFilled.deadlineAt ? 'autofilled' : ''}}">
+      <view class="form-label">最晚送达</view>
+      <view class="form-right">
+        <text class="mini-tag" wx:if="{{draftFilled.deadlineAt}}">自动填写</text>
+        <picker mode="date" value="{{dateVal}}" start="{{dateStart}}" end="{{dateEnd}}" bindchange="onDateChange">
+          <view class="dt">{{dateVal}}</view>
+        </picker>
+        <picker mode="time" value="{{timeVal}}" bindchange="onTimeChange">
+          <view class="dt dt-time">{{timeVal || '选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="field-error" wx:if="{{errors.deadline}}">{{errors.deadline}}</view>
+    <view class="deadline-preview" wx:if="{{deadlineText}}">将于 {{deadlineText}} 前送达 · {{remainPreview}}</view>
+  </view>
+
+  <view class="form-error" wx:if="{{formError}}">{{formError}}</view>
+
+  <button class="btn-primary" bindtap="onSubmit" disabled="{{submitting || resolving}}">{{submitting ? '发布中…' : '确认发布'}}</button>
+  <view class="aux submit-tip">发布后订单进入「可接订单」，同学接单后可在订单详情查看进展。</view>
+</view>

@@ -1,0 +1,80 @@
+.hero {
+  padding: 24rpx 8rpx 32rpx;
+}
+.hero-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  margin-top: 16rpx;
+}
+.hero-sub {
+  color: #5A6472;
+  font-size: 28rpx;
+  margin-top: 8rpx;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 32rpx;
+}
+.entry-hover {
+  opacity: 0.85;
+}
+.entry-icon {
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 28rpx;
+  background: #E8F0FB;
+  border-radius: 20rpx;
+  padding: 18rpx;
+  box-sizing: border-box;
+}
+.entry-body {
+  flex: 1;
+}
+.entry-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.entry-sub {
+  color: #8A94A6;
+  font-size: 26rpx;
+  margin-top: 6rpx;
+}
+.entry-arrow {
+  color: #C3CBD8;
+  font-size: 44rpx;
+  margin-left: 16rpx;
+}
+
+.flow {
+  display: flex;
+  justify-content: space-between;
+}
+.flow-item {
+  flex: 1;
+  text-align: center;
+}
+.flow-num {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #E8F0FB;
+  color: #1F5AA8;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.flow-label {
+  font-size: 24rpx;
+  color: #5A6472;
+  margin-top: 12rpx;
+}
+
+.mock-chip {
+  text-align: center;
+  color: #A5AEBC;
+  font-size: 22rpx;
+  padding: 8rpx 0 24rpx;
+}

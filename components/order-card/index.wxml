@@ -1,0 +1,11 @@
+<view class="ocard" bindtap="onTap" hover-class="ocard-hover">
+  <view class="ocard-top">
+    <view class="route">{{_pickup}}<text class="route-arrow">→</text>{{_dropoff}}</view>
+    <text class="tag {{_statusClass}}">{{_statusText}}</text>
+  </view>
+  <view class="ocard-time">{{_deadline}} 前送达 · {{_remain}}</view>
+  <view class="ocard-foot" wx:if="{{mode === 'open'}}">
+    <text class="aux">顺路可接</text>
+    <button class="btn-mini" catchtap="onAccept" disabled="{{accepting || _expired}}">{{accepting ? '接单中…' : '接单'}}</button>
+  </view>
+</view>

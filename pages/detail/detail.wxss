@@ -1,0 +1,114 @@
+.status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+.status-big {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+/* 交接路线 */
+.route-box {
+  padding: 8rpx 0 16rpx;
+}
+.route-point {
+  display: flex;
+  align-items: flex-start;
+}
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-top: 14rpx;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+.dot-from {
+  background: #1F5AA8;
+}
+.dot-to {
+  background: #FFFFFF;
+  border: 6rpx solid #1F5AA8;
+  box-sizing: border-box;
+}
+.route-line {
+  width: 4rpx;
+  height: 44rpx;
+  background: #D5DEEA;
+  margin-left: 8rpx;
+}
+.rp-label {
+  font-size: 24rpx;
+  color: #8A94A6;
+}
+.rp-value {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 进展时间线 */
+.steps {
+  padding-top: 8rpx;
+}
+.step {
+  display: flex;
+}
+.step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 22rpx;
+}
+.step-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #D5DEEA;
+  margin-top: 10rpx;
+  flex-shrink: 0;
+}
+.step.done .step-dot {
+  background: #1F5AA8;
+}
+.step.active .step-dot {
+  background: #FFFFFF;
+  border: 6rpx solid #1F5AA8;
+  box-sizing: border-box;
+}
+.step-line {
+  width: 4rpx;
+  flex: 1;
+  background: #E3E9F2;
+  margin: 6rpx 0;
+}
+.step-body {
+  padding-bottom: 32rpx;
+}
+.step-label {
+  font-size: 28rpx;
+  color: #A5AEBC;
+}
+.step.done .step-label,
+.step.active .step-label {
+  color: #252B36;
+  font-weight: 500;
+}
+.step-time {
+  font-size: 24rpx;
+  color: #8A94A6;
+  margin-top: 4rpx;
+}
+
+.actions {
+  margin-top: 8rpx;
+}
+.actions button {
+  margin-bottom: 20rpx;
+}
+.order-id {
+  text-align: center;
+  font-size: 22rpx;
+  padding: 8rpx 0 24rpx;
+}

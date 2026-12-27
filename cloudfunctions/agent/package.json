@@ -1,0 +1,9 @@
+{
+  "name": "agent",
+  "version": "1.0.0",
+  "description": "校园顺路代取 · TeleAgent 草稿接入（队友 B 流程，A 云端部署）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

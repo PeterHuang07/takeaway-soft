@@ -1,0 +1,77 @@
+<view class="page">
+  <view wx:if="{{loading && !order}}" class="card skel-card">
+    <view class="skel-line w40"></view>
+    <view class="skel-line w80"></view>
+    <view class="skel-line w60"></view>
+  </view>
+
+  <view wx:elif="{{locked}}" class="card empty">
+    <view class="empty-title">{{statusText || "仅双方可见"}}</view>
+    <view class="empty-sub">只有发单人和接单人能查看交接详情</view>
+    <button class="btn-secondary" bindtap="goBack">返回</button>
+  </view>
+
+  <view wx:elif="{{loadError}}" class="card empty">
+    <view class="empty-title">无法查看订单</view>
+    <view class="empty-sub">{{loadError}}</view>
+    <button class="btn-secondary" bindtap="retry">重试</button>
+  </view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="status-line">
+        <text class="status-big">{{statusText}}</text>
+        <text class="tag {{statusClass}}">{{roleText}}</text>
+      </view>
+      <view class="aux">{{hint}}</view>
+    </view>
+
+    <view class="card">
+      <view class="sec-title">交接信息</view>
+      <view class="route-box">
+        <view class="route-point">
+          <view class="dot dot-from"></view>
+          <view class="rp-body">
+            <view class="rp-label">取餐点</view>
+            <view class="rp-value">{{pickupLabel}}</view>
+          </view>
+        </view>
+        <view class="route-line"></view>
+        <view class="route-point">
+          <view class="dot dot-to"></view>
+          <view class="rp-body">
+            <view class="rp-label">交付点</view>
+            <view class="rp-value">{{dropoffLabel}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="kv"><text class="muted">最晚送达</text><text>{{deadlineText}} · {{remain}}</text></view>
+      <view class="kv"><text class="muted">发布时间</text><text>{{createdText}}</text></view>
+    </view>
+
+    <view class="card" wx:if="{{!isPublic}}">
+      <view class="sec-title">订单进展</view>
+      <view class="steps">
+        <view class="step {{item.state}}" wx:for="{{steps}}" wx:key="label">
+          <view class="step-left">
+            <view class="step-dot"></view>
+            <view class="step-line" wx:if="{{index < steps.length - 1}}"></view>
+          </view>
+          <view class="step-body">
+            <view class="step-label">{{item.label}}</view>
+            <view class="step-time" wx:if="{{item.time}}">{{item.time}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="aux" wx:if="{{order.status === 'CANCELLED'}}">已于 {{cancelledText}} 取消</view>
+    </view>
+
+    <view class="actions">
+      <button wx:if="{{canAccept}}" class="btn-primary" bindtap="onAccept" disabled="{{acting}}">{{acting ? '处理中…' : '接单'}}</button>
+      <button wx:if="{{canPickup}}" class="btn-primary" bindtap="onPickup" disabled="{{acting}}">{{acting ? '处理中…' : '标记已取餐'}}</button>
+      <button wx:if="{{canComplete}}" class="btn-primary" bindtap="onComplete" disabled="{{acting}}">{{acting ? '处理中…' : '确认收餐'}}</button>
+      <button wx:if="{{canCancel}}" class="btn-secondary" bindtap="onCancel" disabled="{{acting}}">取消订单</button>
+    </view>
+    <view class="order-id muted">订单号 {{order._id}}</view>
+  </block>
+</view>

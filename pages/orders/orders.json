@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "可接订单",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "order-card": "/components/order-card/index"
+  }
+}
