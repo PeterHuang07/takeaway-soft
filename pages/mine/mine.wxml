@@ -1,4 +1,8 @@
 <view class="page">
+  <view class="card">
+    <view class="sec-title">{{mockMode ? '模拟订单 · 不共享位置' : '云端订单 · 取餐后可主动共享'}}</view>
+    <button class="btn-secondary" bindtap="checkLocation">测试本机定位（不上传订单后台）</button>
+  </view>
   <view class="seg">
     <view class="seg-item {{tab === 'posted' ? 'active' : ''}}" bindtap="switchTab" data-tab="posted">我发布的 {{posted.length}}</view>
     <view class="seg-item {{tab === 'accepted' ? 'active' : ''}}" bindtap="switchTab" data-tab="accepted">我接的 {{accepted.length}}</view>

@@ -1,8 +1,13 @@
+const locationService = require('../../services/location');
 const CONFIG = require('../../config/index');
 const orders = require('../../services/orders');
 const mockStore = require('../../services/mock/store');
 
 Page({
+  checkLocation() {
+    locationService.locate(p=>wx.showModal({title:'设备定位成功',showCancel:false,
+      content:'本次仅检查定位，未向订单后台上传坐标。配送共享还需要云端连接。'}),locationService.explain);
+  },
   data: {
     tab: 'posted', // posted 我发布的 | accepted 我接的
     loading: true,

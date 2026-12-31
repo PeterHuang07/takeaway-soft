@@ -1,3 +1,4 @@
+const locationService = require('../../services/location');
 const CONFIG = require('../../config/index');
 const F = require('../../utils/format');
 const orders = require('../../services/orders');
@@ -94,20 +95,21 @@ Page({
     const session = this.session;
     if (!session || session.busy) return;
     session.busy = true;
-    const fail = () => {
+    const fail = error => {
       if (session !== this.session) return;
       this.stopSharing();
-      wx.showToast({title:'共享失败，请检查定位权限和网络',icon:'none'});
+      if (error && error.errMsg) return locationService.explain(error);
+      wx.showModal({title:'定位成功，共享失败',content:'请检查订单云函数部署和网络。错误码 '+(error && error.code || '未知'),showCancel:false});
     };
-    wx.getLocation({type:'gcj02',fail,success:async p=>{
+    locationService.locate(async p=>{
       if (session !== this.session) return;
       const result = await orders.locate(this.data.orderId,{
         latitude:+p.latitude.toFixed(3),longitude:+p.longitude.toFixed(3)});
       session.busy = false;
       if (session !== this.session) {
         if (!this.session) orders.locate(this.data.orderId,{stop:true});
-      } else if (!result.ok) fail();
-    }});
+      } else if (!result.ok) fail(result);
+    },fail);
   },
   load: function () {
     const seq = this.seq = (this.seq || 0)+1;
