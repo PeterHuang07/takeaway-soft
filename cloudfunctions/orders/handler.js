@@ -58,6 +58,8 @@ function view(order, actor, now, detail = false) {
     expired: order.status === 'PENDING' && order.deadlineAt <= now,
   };
   if (detail && viewerRole !== 'visitor') {
+    if (viewerRole === 'owner' && order.status === 'PICKED_UP' && order.position &&
+        +now - order.position.at < 45000) result.position = order.position;
     for (const field of ['createdAt', 'updatedAt', 'acceptedAt', 'pickedUpAt', 'completedAt', 'cancelledAt']) {
       if (order[field]) result[field] = order[field].toISOString();
     }
@@ -129,6 +131,21 @@ function makeHandler(store, now = () => new Date()) {
       const items = rows.slice(0, limit).map(order => view(order, actor, at));
       return {items, nextCursor: rows.length > limit ? items[items.length - 1].orderId : null};
     }
+    if (action === 'locate' && validId(orderId)) {
+      return store.mutate(orderId, order => {
+        if (!order || order.assigneeId !== actor) fail('FORBIDDEN');
+        if (order.status !== 'PICKED_UP') fail('INVALID_STATE');
+        const at = now();
+        let position = null;
+        if (event.stop !== true) {
+          const {latitude,longitude} = event;
+          if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+              Math.abs(latitude)>90 || Math.abs(longitude)>180) fail('INVALID_INPUT');
+          position = {latitude:+latitude.toFixed(3),longitude:+longitude.toFixed(3),at:+at};
+        }
+        return {patch:{position},data:{shared:!!position}};
+      });
+    }
     if ((action !== 'get' && action !== 'accept' && !Object.hasOwn(transitions, action)) || !validId(orderId)) {
       fail('INVALID_INPUT');
     }
@@ -137,12 +154,19 @@ function makeHandler(store, now = () => new Date()) {
       if (!order) fail('NOT_FOUND');
       const at = now();
       if (role(order, actor) === 'visitor' && !isOpen(order, at)) return {orderId, status:order.status, viewerRole:'visitor', summary:true};
-      return view(order, actor, at, true);
+      const detail = view(order, actor, at, true);
+      if (detail.status === 'PICKED_UP' && store.history) {
+        try {
+          detail.eta = require('./eta')(order.pickedUpAt, await store.history(order));
+        } catch (_) { detail.eta = null; }
+      }
+      return detail;
     }
     const result = await store.mutate(orderId, order => {
       if (!order) fail('NOT_FOUND');
       const at = now();
       const patch = change(order, action, actor, at);
+      if (patch && action === 'complete') patch.position = null;
       // Return a value from the transaction only after the adapter has committed.
       return {patch, data: view({...order, ...patch}, actor, at, true)};
     });

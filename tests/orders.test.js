@@ -132,3 +132,34 @@ test('小程序服务层调用订单后台，跨页、抢单、取餐、确认�
   assert.ok((await api.cancel(rows[1].orderId)).ok);
   assert.equal((await api.list('mine')).data.orders.length,41);
 });
+
+test('delivery location permissions, expiry and cleanup', async()=>{
+  const {create,handler,action,orders,later}=fixture();
+  const id=(await create()).data.orderId;
+  const send=(actor,extra={})=>handler({action:'locate',orderId:id,latitude:27.12345,longitude:113.12345,...extra},actor);
+  await action('accept',id,'bob');
+  assert.equal((await send('bob')).code,'INVALID_STATE');
+  await action('pickup',id,'bob');
+  assert.equal((await send('alice')).code,'FORBIDDEN');
+  assert.equal((await send('bob',{latitude:91})).code,'INVALID_INPUT');
+  await send('bob');
+  const read=async who=>(await action('get',id,who)).data.position;
+  assert.equal((await read('alice')).latitude,27.123);
+  assert.equal(await read('eve'),undefined);
+  assert.equal(await read('bob'),undefined);
+  later('2027-01-08T10:01:00Z');
+  assert.equal(await read('alice'),undefined);
+  await send('bob',{stop:true});
+  assert.equal(orders.get(id).position,null);
+  await send('bob');
+  await action('complete',id,'alice');
+  assert.equal(orders.get(id).position,null);
+  assert.equal((await send('bob')).code,'INVALID_STATE');
+});
+test('nearest time ETA',()=>{
+  const predict=require('../cloudfunctions/orders/eta');
+  const start=new Date();
+  assert.equal(predict(start,[]),null);
+  const rows=[6,7,8,9,55,120].map(m=>({pickedUpAt:start,completedAt:new Date(+start+m*60000)}));
+  assert.equal(Date.parse(predict(start,rows)),+start+480000);
+});

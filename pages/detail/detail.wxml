@@ -26,6 +26,24 @@
       <view class="aux">{{hint}}</view>
     </view>
 
+    <view class="card delivery" wx:if="{{order.status === 'PICKED_UP'}}">
+      <view>{{etaTitle}}</view>
+      <view class="arrival">{{etaText}}</view>
+      <view wx:if="{{late}}" style="color:#a84914">可能晚于约定时间</view>
+      <view wx:if="{{demo}}" class="aux">本机模拟模式 · 不采集位置，云端联调后可共享</view>
+      <block wx:elif="{{order.viewerRole === 'owner'}}">
+        <block wx:if="{{position}}">
+          <map style="width:100%;height:360rpx" latitude="{{position.latitude}}" longitude="{{position.longitude}}" scale="16" circles="{{circles}}"/>
+          <view class="aux">代取人大致位置 · {{lastFix}} 更新 · 每20秒刷新</view>
+        </block>
+        <view wx:else class="aux">暂无近期位置，等待代取人共享</view>
+      </block>
+      <block wx:elif="{{order.viewerRole === 'assignee'}}">
+        <button class="btn-secondary" bindtap="toggleSharing">{{sharing ? '停止共享' : '共享大致位置'}}</button>
+        <view class="aux">仅本单发单人可见，离开详情页停止共享</view>
+      </block>
+    </view>
+
     <view class="card">
       <view class="sec-title">交接信息</view>
       <view class="route-box">

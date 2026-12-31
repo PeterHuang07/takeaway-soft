@@ -27,6 +27,11 @@ function makeCloudStore(db) {
       const result = await orders.where(where).orderBy('_id', 'asc').limit(limit).get();
       return result.data;
     },
+    async history({pickupPoint, dropoffPoint}) {
+      const result = await orders.where({pickupPoint, dropoffPoint, status:'COMPLETED'})
+        .field({pickedUpAt:true,completedAt:true}).orderBy('completedAt','desc').limit(50).get();
+      return result.data;
+    },
     async mutate(id, decide) {
       // Documents are not deleted by the order API. A plain query lets us
       // distinguish a missing ID before the SDK's transactional doc.get().

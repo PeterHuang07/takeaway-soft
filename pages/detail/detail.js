@@ -53,13 +53,69 @@ Page({
   },
 
   onShow: function () {
+    this.visible = true;
     this.load();
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      const o = this.data.order;
+      if (o && ['ACCEPTED','PICKED_UP'].includes(o.status)) {
+        this.load();
+        if (this.data.sharing) this.sendPosition();
+      }
+    }, 20000);
   },
 
+  onHide() {
+    this.visible = false;
+    clearInterval(this.timer);
+    clearTimeout(this.expiry);
+    this.seq = (this.seq || 0)+1;
+    this.stopSharing();
+    this.setData({position:null});
+  },
+  onUnload() { this.onHide(); },
+  stopSharing() {
+    if (!this.data.sharing) return;
+    this.session = null;
+    this.setData({sharing:false});
+    orders.locate(this.data.orderId,{stop:true});
+  },
+  toggleSharing() {
+    if (this.data.sharing) return this.stopSharing();
+    wx.showModal({title:'共享大致位置？',content:'每20秒向本单发单人更新约百米范围的位置。离开页面即停止，断网后旧位置最多展示45秒。后台仅保存最后一点，正常停止或完成时清空。',
+      success:r=>{
+        if (!r.confirm || !this.visible || !this.data.order || this.data.order.status!=='PICKED_UP') return;
+        this.session = {};
+        this.setData({sharing:true});
+        this.sendPosition();
+      }});
+  },
+  sendPosition() {
+    const session = this.session;
+    if (!session || session.busy) return;
+    session.busy = true;
+    const fail = () => {
+      if (session !== this.session) return;
+      this.stopSharing();
+      wx.showToast({title:'共享失败，请检查定位权限和网络',icon:'none'});
+    };
+    wx.getLocation({type:'gcj02',fail,success:async p=>{
+      if (session !== this.session) return;
+      const result = await orders.locate(this.data.orderId,{
+        latitude:+p.latitude.toFixed(3),longitude:+p.longitude.toFixed(3)});
+      session.busy = false;
+      if (session !== this.session) {
+        if (!this.session) orders.locate(this.data.orderId,{stop:true});
+      } else if (!result.ok) fail();
+    }});
+  },
   load: function () {
+    const seq = this.seq = (this.seq || 0)+1;
     const that = this;
     if (!this.data.order) this.setData({ loading: true });
     orders.get(this.data.orderId).then(function (res) {
+      if (seq !== that.seq || !that.visible) return;
+      if (!res.ok || res.data.order.status !== 'PICKED_UP') that.stopSharing();
       if (res.ok) {
         const order = res.data.order;
         if (order.summary) {
@@ -78,6 +134,17 @@ Page({
 
   decorate: function (o) {
     const role = o.viewerRole;
+    const position = o.position || null;
+    clearTimeout(this.expiry);
+    if (position) this.expiry = setTimeout(()=>this.setData({position:null}),Math.max(0,position.at+45000-Date.now()));
+    const demo = CONFIG.USE_MOCK;
+    const eta = demo ? new Date(Date.parse(o.pickedUpAt)+600000).getTime() : Date.parse(o.eta);
+    this.setData({demo,position,circles:position ? [{latitude:position.latitude,longitude:position.longitude,radius:100,color:'#087C77',fillColor:'#10B69945',strokeWidth:2}] : [],
+      lastFix:position ? F.formatTime(new Date(position.at).toISOString()) : '',
+      etaTitle:demo ? '模拟预计送达 · 示例用时 10 分钟' : 'AI 预计送达 · 同路线历史估算',
+      etaText:!eta ? '历史数据不足，暂无法预测' : eta<=Date.now() ? '已过预计时间，等待收餐确认' : F.formatTime(new Date(eta).toISOString())+' 左右',
+      late:eta>Date.parse(o.deadlineAt)
+    });
     const expired = o.status === 'PENDING' && F.isExpired(o.deadlineAt);
     const idx = ORDER_STEPS.indexOf(o.status);
     const timeOf = {

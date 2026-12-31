@@ -75,6 +75,8 @@ function call(action, payload) {
 }
 
 module.exports = {
+  locate: (orderId, data) => CONFIG.USE_MOCK ? Promise.resolve({ok:false}) :
+    callCloud('locate', {...data,orderId}),
   /** 发单：{ pickupPoint, dropoffPoint, deadlineAt, requestId } → data.order */
   create: function (data) { return call('create', data); },
   /** 列表：scope='open'（可接）| 'mine'（我的）→ data.orders（含 viewerRole） */

@@ -112,3 +112,4 @@
   font-size: 22rpx;
   padding: 8rpx 0 24rpx;
 }
+.delivery{background:#edf9f6;color:#14665e;font-size:26rpx}.arrival{font-weight:700;font-size:36rpx;margin:12rpx 0 24rpx}
