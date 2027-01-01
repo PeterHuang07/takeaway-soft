@@ -1,4 +1,5 @@
 <view class="page">
+  <button class="btn-secondary" bindtap="editProfile">修改或清除登记信息</button>
   <view class="card">
     <view class="sec-title">{{mockMode ? '模拟订单 · 不共享位置' : '云端订单 · 取餐后可主动共享'}}</view>
     <button class="btn-secondary" bindtap="checkLocation">测试本机定位（不上传订单后台）</button>

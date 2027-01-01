@@ -1,0 +1,1 @@
+.lead{font-size:48rpx;font-weight:700;color:#15396b;margin:40rpx 0 12rpx}.note{font-size:25rpx;line-height:1.6;color:#536783;margin:20rpx 0 32rpx}label{display:block;color:#23395b;font-size:28rpx;font-weight:600}input{font-weight:400;background:#f3f6fb;padding:22rpx;border-radius:16rpx;margin:12rpx 0 28rpx}.enter{background:#1f5aa8;color:white;border-radius:18rpx;font-size:31rpx}

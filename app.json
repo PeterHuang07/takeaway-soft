@@ -1,7 +1,8 @@
 {
-  "permission":{"scope.userLocation":{"desc":"取餐后由你主动共享大致位置，方便发单人查看配送进度"}},
+  "permission":{"scope.userLocation":{"desc":"用于主动定位自测或取餐后向本单发单人共享大致位置"}},
   "requiredPrivateInfos":["getLocation"],
   "pages": [
+    "pages/register/register",
     "pages/index/index",
     "pages/publish/publish",
     "pages/orders/orders",

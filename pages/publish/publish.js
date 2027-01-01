@@ -7,6 +7,7 @@ const draftSvc = require('../../services/draft');
 const GREETING = '你好，我可以把一句话变成订单草稿。试试：「外卖到了东门，今天 18:40 前送到 3 栋楼下」。';
 
 Page({
+  onShow(){if (!require('../../services/profile').guard()) return;},
   data: {
     mockMode: CONFIG.MOCK_DRAFT,
     mode: 'manual', // manual | draft（draft = 队友 B 的一句话入口）

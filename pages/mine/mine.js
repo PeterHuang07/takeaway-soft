@@ -4,6 +4,8 @@ const orders = require('../../services/orders');
 const mockStore = require('../../services/mock/store');
 
 Page({
+  editProfile(){wx.navigateTo({url:'/pages/register/register?edit=1'});},
+
   checkLocation() {
     locationService.locate(p=>wx.showModal({title:'设备定位成功',showCancel:false,
       content:'本次仅检查定位，未向订单后台上传坐标。配送共享还需要云端连接。'}),locationService.explain);
@@ -20,6 +22,7 @@ Page({
   },
 
   onShow: function () {
+    if (!require('../../services/profile').guard()) return;
     if (CONFIG.USE_MOCK) this.setData({ currentUserId: mockStore.getCurrentUser() });
     // 退出重进后由“云端”（模拟为本地缓存）恢复列表
     this.load();

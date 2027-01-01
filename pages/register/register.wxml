@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="lead">{{editing?'修改登记信息':'校园用户注册'}}</view>
+  <view class="note">信息仅保存在本机，不验证学籍。测试时可填写虚拟信息。</view>
+  <form bindsubmit="save">
+    <view class="card">
+      <label>姓名<input name="name" value="{{info.name}}" maxlength="40" placeholder="请输入姓名"/></label>
+      <label>学号<input name="number" value="{{info.number}}" maxlength="32" placeholder="保留开头的 0"/></label>
+      <label>班级<input name="group" value="{{info.group}}" maxlength="60" placeholder="例如 计算机 2601 班"/></label>
+      <button form-type="submit" class="enter">{{editing?'保存修改':'保存并进入小程序'}}</button>
+    </view>
+  </form>
+  <button class="btn-secondary" bindtap="checkLocation">测试本机定位</button>
+  <view class="note">定位测试可选，不保存坐标，也不会开启配送共享。</view>
+  <button wx:if="{{editing}}" bindtap="clearInfo">清除登记信息</button>
+</view>

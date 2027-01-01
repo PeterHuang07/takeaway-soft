@@ -54,6 +54,7 @@ Page({
   },
 
   onShow: function () {
+    if (!require('../../services/profile').guard()) return;
     this.visible = true;
     this.load();
     clearInterval(this.timer);

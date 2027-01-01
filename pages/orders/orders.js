@@ -9,6 +9,7 @@ Page({
   },
 
   onShow: function () {
+    if (!require('../../services/profile').guard()) return;
     this.load();
   },
 
